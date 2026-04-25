@@ -1,0 +1,18 @@
+const { ImageKit} = require('@imagekit/nodejs')
+const ImagekitClient = new ImageKit({
+     privateKey:process.env.IMAGEKIT_PRIVATE_KEY
+}) 
+
+const uploadFile = async(file)=>{
+    const result = await ImagekitClient.files.upload({
+    file,
+    fileName: "music_" + Date.now(),
+    folder: "yt-complete-backend/music"
+})
+  return result;
+}
+
+
+module.exports = {
+    uploadFile
+}
